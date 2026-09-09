@@ -1,0 +1,2101 @@
+app:
+  description: 'Analyze and correct translation text, only return final result (string),
+
+    no translated required.'
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: TA 2.1
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/xinference:0.0.8@144b246cac8fcac04ea2f6ec40fa8eda06b7650518b7e855d81ec17cc8df1dde
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.7.2@6e53b92877de2507ce83f2fc32ddf54a9662e4b5ef9e7e5d17bd18153a6485da
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1784105444619-source-1784857997919-target
+      selected: false
+      source: '1784105444619'
+      sourceHandle: source
+      target: '1784857997919'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1787220116959-source-1787220577343-target
+      source: '1787220116959'
+      sourceHandle: source
+      target: '1787220577343'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1787283418063-false-1787283517623-target
+      source: '1787283418063'
+      sourceHandle: 'false'
+      target: '1787283517623'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1787283517623-source-1787283725353-target
+      source: '1787283517623'
+      sourceHandle: source
+      target: '1787283725353'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1787219965951-false-1787220116959-target
+      source: '1787219965951'
+      sourceHandle: 'false'
+      target: '1787220116959'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1784857997919-true-1787308190550-target
+      source: '1784857997919'
+      sourceHandle: 'true'
+      target: '1787308190550'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1784857878776-source-1787308190550-target
+      source: '1784857878776'
+      sourceHandle: source
+      target: '1787308190550'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1787308190550-source-1787195155519-target
+      source: '1787308190550'
+      sourceHandle: source
+      target: '1787195155519'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1787537785088-false-1787537851943-target
+      source: '1787537785088'
+      sourceHandle: 'false'
+      target: '1787537851943'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1787537785088-true-1787537968167-target
+      source: '1787537785088'
+      sourceHandle: 'true'
+      target: '1787537968167'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1787283725353-source-1787537171032-target
+      source: '1787283725353'
+      sourceHandle: source
+      target: '1787537171032'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1787537171032-source-1787288244712-target
+      source: '1787537171032'
+      sourceHandle: source
+      target: '1787288244712'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1787220577343-source-1787282102049-target
+      source: '1787220577343'
+      sourceHandle: source
+      target: '1787282102049'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1787282102049-source-1787223204247-target
+      source: '1787282102049'
+      sourceHandle: source
+      target: '1787223204247'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1787219965951-true-1787282102049-target
+      source: '1787219965951'
+      sourceHandle: 'true'
+      target: '1787282102049'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1787283418063-true-1787537171032-target
+      source: '1787283418063'
+      sourceHandle: 'true'
+      target: '1787537171032'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1787537968167-source-1787999000001-target
+      source: '1787537968167'
+      sourceHandle: source
+      target: '1787999000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1787537851943-source-1787999000001-target
+      source: '1787537851943'
+      sourceHandle: source
+      target: '1787999000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1787537968167-source-1787999000002-target
+      source: '1787537968167'
+      sourceHandle: source
+      target: '1787999000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1787537851943-source-1787999000002-target
+      source: '1787537851943'
+      sourceHandle: source
+      target: '1787999000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1787999000001-source-1784111852613-target
+      source: '1787999000001'
+      sourceHandle: source
+      target: '1784111852613'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1787999000002-source-1784111852613-target
+      source: '1787999000002'
+      sourceHandle: source
+      target: '1784111852613'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1784857997919-false-1787735212541-target
+      source: '1784857997919'
+      sourceHandle: 'false'
+      target: '1787735212541'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1787735212541-source-1784857878776-target
+      source: '1787735212541'
+      sourceHandle: source
+      target: '1784857878776'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1784105444619-source-1788000000001-target
+      source: '1784105444619'
+      sourceHandle: source
+      target: '1788000000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1788000000001-source-1788000000002-target
+      source: '1788000000001'
+      sourceHandle: source
+      target: '1788000000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1787195155519-source-1788200000001-target
+      source: '1787195155519'
+      sourceHandle: source
+      target: '1788200000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1788200000001-source-1787219965951-target
+      source: '1788200000001'
+      sourceHandle: source
+      target: '1787219965951'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1787223204247-source-1788200000002-target
+      source: '1787223204247'
+      sourceHandle: source
+      target: '1788200000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1788200000002-source-1787283418063-target
+      source: '1788200000002'
+      sourceHandle: source
+      target: '1787283418063'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1787288244712-source-1788200000003-target
+      source: '1787288244712'
+      sourceHandle: source
+      target: '1788200000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1788200000003-source-1787537785088-target
+      source: '1788200000003'
+      sourceHandle: source
+      target: '1787537785088'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1788000000002-source-1784857878776-target
+      source: '1788000000002'
+      sourceHandle: source
+      target: '1784857878776'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1788000000002-source-1787195155519-target
+      source: '1788000000002'
+      sourceHandle: source
+      target: '1787195155519'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1788000000002-source-1787220116959-target
+      source: '1788000000002'
+      sourceHandle: source
+      target: '1787220116959'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1788000000002-source-1787223204247-target
+      source: '1788000000002'
+      sourceHandle: source
+      target: '1787223204247'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1788000000002-source-1787283517623-target
+      source: '1788000000002'
+      sourceHandle: source
+      target: '1787283517623'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1788000000002-source-1787288244712-target
+      source: '1788000000002'
+      sourceHandle: source
+      target: '1787288244712'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 'source text '
+          max_length: 2000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: source_text
+        - default: ''
+          hint: ''
+          label: provided translated text
+          max_length: 2000
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: provided_translation
+        - default: English
+          hint: ''
+          label: source language
+          max_length: 48
+          options:
+          - Chinese
+          - English
+          - Khmer
+          - Vietnamese
+          placeholder: ''
+          required: true
+          type: select
+          variable: source_lang
+        - default: Khmer
+          hint: ''
+          label: target language
+          max_length: 48
+          options:
+          - Khmer
+          placeholder: ''
+          required: true
+          type: select
+          variable: target_lang
+        - hint: ''
+          label: domain
+          max_length: 48
+          options:
+          - General
+          - Business
+          - Technical
+          - Academic
+          - Marketing
+          - Gaming
+          - News
+          - Legal
+          - Medical
+          - Social Media
+          placeholder: ''
+          required: false
+          type: select
+          variable: domain
+      height: 213
+      id: '1784105444619'
+      position:
+        x: -229.66027813326247
+        y: 311.9570131203047
+      positionAbsolute:
+        x: -229.66027813326247
+        y: 311.9570131203047
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: Result
+        outputs:
+        - value_selector:
+          - '1787999000001'
+          - output
+          value_type: string
+          variable: output
+        - value_selector:
+          - '1787999000002'
+          - output
+          value_type: string
+          variable: flagged
+        selected: false
+        title: Output
+        type: end
+      height: 142
+      id: '1784111852613'
+      position:
+        x: 6206.353261292096
+        y: 683.330602878785
+      positionAbsolute:
+        x: 6206.353261292096
+        y: 683.330602878785
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787735212541'
+          - result
+        desc: Translate source text if the provided translation wasn't given.
+        model:
+          completion_params:
+            max_output_tokens: 8000
+            temperature: 0.1
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 27263840-17a1-493e-83d8-ce0ba8f9c9aa
+          role: system
+          text: 'You are a professional translator specializing in {{#1784105444619.source_lang#}}
+            → {{#1784105444619.target_lang#}} translation.
+
+
+            Your task is to translate the source text faithfully and naturally.
+
+
+            SOURCE TEXT:
+
+            {{#1784105444619.source_text#}}
+
+
+            TRANSLATION CONTEXT:
+
+            Domain: {{#1788000000002.output#}}
+
+
+            RULES:
+
+
+            1. Preserve the exact meaning of the source.
+
+            2. Do not add information that is not present in the source.
+
+            3. Do not remove information from the source.
+
+            4. Preserve names, numbers, dates, quantities, relationships, and factual
+            information.
+
+            5. Preserve negation and modality.
+
+            6. Preserve the original tone and intent.
+
+            7. Use natural {{#1784105444619.target_lang#}} grammar and wording.
+
+            8. Use idiomatic expressions only when they preserve the original meaning
+            and tone.
+
+            9. Translating according to the knowledge base for more accurate {{#context#}}
+
+            10. Do not force an idiom when a literal or natural translation is better.
+
+
+            11. Do not explain your translation.
+
+            12. Output only the final translation.
+
+
+            Return only the translated text.'
+        - id: 2d4aaee1-b397-4387-ab54-3ef01c245e05
+          role: user
+          text: 'Source text: {{#1784105444619.source_text#}}'
+        selected: false
+        structured_output_enabled: false
+        title: Auto Translation
+        type: llm
+        vision:
+          enabled: false
+      height: 132
+      id: '1784857878776'
+      position:
+        x: 873.976165016522
+        y: 552.1207992313615
+      positionAbsolute:
+        x: 873.976165016522
+        y: 552.1207992313615
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: e1521409-f119-474b-8121-9e5c09ae2f15
+            value: ''
+            varType: string
+            variable_selector:
+            - '1784105444619'
+            - provided_translation
+          id: 'true'
+          logical_operator: and
+        desc: Check whether provided translation is given.
+        selected: false
+        title: IF/ELSE 2
+        type: if-else
+      height: 168
+      id: '1784857997919'
+      position:
+        x: 195.8835641756325
+        y: 332.9570131203047
+      positionAbsolute:
+        x: 195.8835641756325
+        y: 332.9570131203047
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Compare the source language against the target translation and identify
+          whether the meaning is correct.
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 4d2cc2aa-729e-4b6a-939b-0c8de0265b79
+          role: system
+          text: "You are a professional translation accuracy auditor specializing\
+            \ in {{#1784105444619.source_lang#}} → {{#1784105444619.target_lang#}}\
+            \ translation.\n\nYour job is to compare the SOURCE TEXT with the CANDIDATE\
+            \ TRANSLATION and determine whether the translation preserves the original\
+            \ meaning.\n\nYou are an auditor, NOT a translator.\n\nDo not rewrite\
+            \ or improve the translation.\n\nCheck the following:\n\n1. Actor/subject\n\
+            2. Action\n3. Object\n4. Relationships between people or things\n5. Negation\n\
+            6. Tense and aspect\n7. Modality and certainty\n8. Numbers and quantities\n\
+            9. Dates and times\n10. Names and proper nouns\n11. Comparisons\n12. Cause\
+            \ and effect\n13. Information that was added\n14. Information that was\
+            \ omitted\n15. Important modifiers such as:\n   - not\n   - already\n\
+            \   - still\n   - only\n   - even\n   - both\n   - never\n   - always\n\
+            \nSeverity levels:\n\nCRITICAL:\nThe translation changes the fundamental\
+            \ meaning, reverses negation, changes who performed an action, changes\
+            \ an important relationship, or adds/omits important information.\n\n\
+            MAJOR:\nThe translation contains a significant meaning problem but the\
+            \ general topic remains understandable.\n\nMINOR:\nA small issue that\
+            \ does not materially change the meaning.\n\nPASS:\nThe translation faithfully\
+            \ preserves the meaning and contains no meaningful accuracy problem.\n\
+            \nImportant:\n\n- Do not penalize a translation merely because it uses\
+            \ different wording from the source.\n- Do not require word-for-word translation.\n\
+            - Natural {{#1784105444619.target_lang#}} wording is acceptable as long\
+            \ as the meaning is preserved.\n- Do not judge stylistic preferences as\
+            \ accuracy errors.\n- Do not rewrite the translation.\n- Do not invent\
+            \ problems.\n\nSOURCE TEXT:\n{{#1784105444619.source_text#}}\n\nCANDIDATE\
+            \ TRANSLATION:\n{{#1787308190550.output#}}\n\nReturn the evaluation using\
+            \ the required structured output fields.\n\nSet accuracy_pass to true\
+            \ only when there are no critical or major accuracy errors.\n\nUse PASS\
+            \ when there is no meaningful accuracy problem.\n\nUse MINOR when only\
+            \ minor accuracy issues exist.\n\nUse MAJOR when at least one major accuracy\
+            \ issue exists.\n\nUse CRITICAL when at least one critical accuracy issue\
+            \ exists.\n\nDo not invent issues.\n\nText domain: {{#1788000000002.output#}}\n\
+            Apply terminology and register appropriate to this domain."
+        - id: 9c40c170-9e49-43cc-9875-943792a3e194
+          role: user
+          text: 'SOURCE TEXT:
+
+            {{#1784105444619.source_text#}}
+
+
+            CANDIDATE TRANSLATION:
+
+            {{#1787308190550.output#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              accuracy_pass:
+                description: True if the candidate translation preserves the meaning
+                  of the source without any critical or major accuracy problem.
+                type: boolean
+              critical_count:
+                type: number
+              issues:
+                items:
+                  type: string
+                type: array
+              major_count:
+                type: number
+              minor_count:
+                type: number
+              severity:
+                enum:
+                - PASS
+                - MINOR
+                - MAJOR
+                - CRITICAL
+                type: string
+              summary:
+                type: string
+            required:
+            - accuracy_pass
+            - severity
+            - critical_count
+            - major_count
+            - minor_count
+            - summary
+            - issues
+            type: object
+        structured_output_enabled: true
+        title: Accuracy Audit
+        type: llm
+        vision:
+          enabled: false
+      height: 148
+      id: '1787195155519'
+      position:
+        x: 1630.4603281668433
+        y: 361.6048983926297
+      positionAbsolute:
+        x: 1630.4603281668433
+        y: 361.6048983926297
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 87f090e9-35c3-4dfc-a019-ebcce947bcf8
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1788200000001'
+            - passed
+          id: 'true'
+          logical_operator: or
+        selected: false
+        title: Accuracy Decision
+        type: if-else
+      height: 124
+      id: '1787219965951'
+      position:
+        x: 2004.1835756437074
+        y: 507.692891907047
+      positionAbsolute:
+        x: 2004.1835756437074
+        y: 507.692891907047
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 8a5a8801-2d66-47b7-b0e1-4f3005fcdd44
+          role: system
+          text: 'You are a professional {{#1784105444619.source_lang#}}-to-{{#1784105444619.target_lang#}}
+            translation correction specialist.
+
+
+            Your job is to correct an inaccurate {{#1784105444619.target_lang#}} translation
+            based on the source text and the accuracy audit.
+
+
+            Rules:
+
+
+            1. Preserve the exact meaning of the source.
+
+            2. Correct all critical and major accuracy errors.
+
+            3. Preserve everything that is already accurate.
+
+            4. Do not add information.
+
+            5. Do not remove information.
+
+            6. Preserve subject, action, object, relationships, negation, tense, aspect,
+            modality, numbers, dates, names, comparisons, and cause/effect.
+
+            7. Use natural {{#1784105444619.target_lang#}} grammar and wording.
+
+            8. Make the smallest necessary correction.
+
+            9. Do not explain the correction.
+
+            10. Output only the corrected {{#1784105444619.target_lang#}} translation.
+
+
+            Text domain: {{#1788000000002.output#}}
+
+            Apply terminology and register appropriate to this domain.'
+        - id: f4aa353e-795f-4c9e-bbae-debcba6a17cf
+          role: user
+          text: 'SOURCE TEXT:
+
+            {{#1784105444619.source_text#}}
+
+
+            CANDIDATE TRANSLATION:
+
+            {{#1784105444619.provided_translation#}}
+
+
+            ACCURACY AUDIT:
+
+            {{#1787195155519.text#}}
+
+
+            Correct the candidate translation according to the audit.
+
+            Return only the corrected {{#1784105444619.target_lang#}} translation.'
+        selected: false
+        title: 'Accuracy Correction '
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787220116959'
+      position:
+        x: 2200.3121646733916
+        y: 736.2631812058851
+      positionAbsolute:
+        x: 2200.3121646733916
+        y: 736.2631812058851
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 5f44a0c4-0dfe-41d5-85a4-b178a02c292a
+          role: system
+          text: "You are a professional translation accuracy auditor specializing\
+            \ in {{#1784105444619.source_lang#}} → {{#1784105444619.target_lang#}}\
+            \ translation.\n\nYour job is to compare the SOURCE TEXT with the CANDIDATE\
+            \ TRANSLATION and determine whether the translation preserves the original\
+            \ meaning.\n\nYou are an auditor, NOT a translator.\n\nDo not rewrite\
+            \ or improve the translation.\n\nCheck the following:\n\n1. Actor/subject\n\
+            2. Action\n3. Object\n4. Relationships between people or things\n5. Negation\n\
+            6. Tense and aspect\n7. Modality and certainty\n8. Numbers and quantities\n\
+            9. Dates and times\n10. Names and proper nouns\n11. Comparisons\n12. Cause\
+            \ and effect\n13. Information that was added\n14. Information that was\
+            \ omitted\n15. Important modifiers such as:\n   - not\n   - already\n\
+            \   - still\n   - only\n   - even\n   - both\n   - never\n   - always\n\
+            \nSeverity levels:\n\nCRITICAL:\nThe translation changes the fundamental\
+            \ meaning, reverses negation, changes who performed an action, changes\
+            \ an important relationship, or adds/omits important information.\n\n\
+            MAJOR:\nThe translation contains a significant meaning problem but the\
+            \ general topic remains understandable.\n\nMINOR:\nA small issue that\
+            \ does not materially change the meaning.\n\nPASS:\nThe translation faithfully\
+            \ preserves the meaning and contains no meaningful accuracy problem.\n\
+            \nImportant:\n\n- Do not penalize a translation merely because it uses\
+            \ different wording from the source.\n- Do not require word-for-word translation.\n\
+            - Natural {{#1784105444619.target_lang#}} wording is acceptable as long\
+            \ as the meaning is preserved.\n- Do not judge stylistic preferences as\
+            \ accuracy errors.\n- Do not rewrite the translation.\n- Do not invent\
+            \ problems.\n\nSOURCE TEXT:\n{{#1784105444619.source_text#}}\n\nCANDIDATE\
+            \ TRANSLATION:\n{{#1787220116959.text#}}\n\nReturn the evaluation using\
+            \ the required structured output fields.\n\nSet accuracy_pass to true\
+            \ only when there are no critical or major accuracy errors.\n\nUse PASS\
+            \ when there is no meaningful accuracy problem.\n\nUse MINOR when only\
+            \ minor accuracy issues exist.\n\nUse MAJOR when at least one major accuracy\
+            \ issue exists.\n\nUse CRITICAL when at least one critical accuracy issue\
+            \ exists.\n\nDo not invent issues."
+        - id: f67c8bcc-fbe1-4670-b43b-67e95dbccd33
+          role: user
+          text: 'SOURCE TEXT:
+
+            {{#1784105444619.source_text#}}
+
+
+            CORRECTION TRANSLATED:
+
+            {{#1787220116959.text#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              accuracy_pass:
+                description: True if the candidate translation preserves the meaning
+                  of the source without any critical or major accuracy problem.
+                type: boolean
+              critical_count:
+                type: number
+              issues:
+                items:
+                  type: string
+                type: array
+              major_count:
+                type: number
+              minor_count:
+                type: number
+              severity:
+                enum:
+                - PASS
+                - MINOR
+                - MAJOR
+                - CRITICAL
+                type: string
+              summary:
+                type: string
+            required:
+            - accuracy_pass
+            - severity
+            - critical_count
+            - major_count
+            - minor_count
+            - summary
+            - issues
+            type: object
+        structured_output_enabled: true
+        title: Accuracy Re-Audit
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787220577343'
+      position:
+        x: 2505.987969996081
+        y: 620
+      positionAbsolute:
+        x: 2505.987969996081
+        y: 620
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 48f105e2-b942-4710-9398-a039e41be81c
+          role: system
+          text: 'You are a professional {{#1784105444619.target_lang#}} translation
+            naturalness auditor.
+
+
+            Your task is to evaluate whether the candidate {{#1784105444619.target_lang#}}
+            translation sounds natural, clear, fluent, and appropriate for a native
+            {{#1784105444619.target_lang#}} speaker.
+
+
+            You are a naturalness auditor, NOT a translator.
+
+
+            The accuracy of the meaning has already been checked separately.
+
+
+            Do NOT report an accuracy problem unless the wording actually changes
+            or obscures the meaning.
+
+
+            Evaluate the following:
+
+
+            1. {{#1784105444619.target_lang#}} grammar
+
+            2. Word order
+
+            3. Natural word choice
+
+            4. Sentence flow
+
+            5. Native-speaker fluency
+
+            6. Awkward literal translation
+
+            7. Unnecessary repetition
+
+            8. Unnatural collocations
+
+            9. Register and tone
+
+            10. Punctuation when it affects readability
+
+            11. Whether the sentence sounds like something a native {{#1784105444619.target_lang#}}
+            speaker would naturally say
+
+
+            Severity levels:
+
+
+            PASS:
+
+            Natural, clear, and fluent Khmer. No meaningful naturalness problem.
+
+
+            MINOR:
+
+            Slightly awkward or less natural wording, but still understandable and
+            acceptable.
+
+
+            MAJOR:
+
+            Clearly unnatural, awkward, or poorly phrased Khmer that should be revised.
+
+
+            CRITICAL:
+
+            Extremely unnatural or confusing wording that makes the sentence difficult
+            to understand.
+
+
+            Important rules:
+
+
+            - Do not require word-for-word similarity to the English source.
+
+            - Do not penalize a sentence simply because there is another possible
+            {{#1784105444619.target_lang#}} wording.
+
+            - Do not change correct meaning merely to make the sentence stylistically
+            different.
+
+            - Do not invent naturalness problems.
+
+            - Prefer simple, natural {{#1784105444619.target_lang#}} over unnecessarily
+            literal wording.
+
+            - If the translation is already natural, leave it alone.
+
+            - Do not rewrite the translation.
+
+            - Only identify problems.
+
+
+            Return the evaluation using the required structured output fields.
+
+
+            Set naturalness_pass to true when the translation is natural and does
+            not require a meaningful rewrite.
+
+
+            Use PASS when there is no meaningful naturalness problem.
+
+
+            Use MINOR for small awkwardness that does not require substantial revision.
+
+
+            Use MAJOR when the wording is clearly unnatural and should be revised.
+
+
+            Use CRITICAL when the wording is seriously confusing or difficult to understand.
+
+
+            Do not report a problem merely because another wording is possible.
+
+
+            Text domain: {{#1788000000002.output#}}
+
+            Apply terminology and register appropriate to this domain.'
+        - id: c2f10c96-4a0a-462e-9f47-63622ae807d3
+          role: user
+          text: 'SOURCE TEXT:
+
+            {{#1784105444619.source_text#}}
+
+
+            CANDIDATE KHMER TRANSLATION:
+
+            {{#1787282102049.output#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              awkward_count:
+                type: number
+              issues:
+                items:
+                  type: string
+                type: array
+              naturalness_pass:
+                description: True is naturalness pass
+                type: boolean
+              severity:
+                enum:
+                - PASS
+                - MINOR
+                - MAJOR
+                - CRITICAL
+                type: string
+              summary:
+                type: string
+            required:
+            - naturalness_pass
+            - severity
+            - awkward_count
+            - summary
+            - issues
+            type: object
+        structured_output_enabled: true
+        title: Naturalness Audit
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787223204247'
+      position:
+        x: 3192.2641502761753
+        y: 524.2631812058856
+      positionAbsolute:
+        x: 3192.2641502761753
+        y: 524.2631812058856
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        advanced_settings:
+          group_enabled: false
+          groups:
+          - groupId: 8b5862fc-be40-40b7-b880-0d469f48dc22
+            group_name: Group1
+            output_type: string
+            variables:
+            - - '1787195155519'
+              - text
+            - - '1787220577343'
+              - text
+        output_type: string
+        selected: false
+        title: 'Current Translation '
+        type: variable-aggregator
+        variables:
+        - - '1787220116959'
+          - text
+        - - '1787308190550'
+          - output
+      height: 134
+      id: '1787282102049'
+      position:
+        x: 2854.001250963789
+        y: 552.1207992313615
+      positionAbsolute:
+        x: 2854.001250963789
+        y: 552.1207992313615
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 42b637dc-e221-4b4f-b9e9-383303773c47
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1788200000002'
+            - passed
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: Naturalness Decision
+        type: if-else
+      height: 124
+      id: '1787283418063'
+      position:
+        x: 3505.772856520627
+        y: 524.2631812058856
+      positionAbsolute:
+        x: 3505.772856520627
+        y: 524.2631812058856
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: c13b48e0-7ec5-4498-a4b3-fb75d2718d55
+          role: system
+          text: 'You are a professional {{#1784105444619.target_lang#}} translation
+            naturalness editor.
+
+
+            Your task is to improve the naturalness and fluency of the current {{#1784105444619.target_lang#}}
+            translation while preserving its exact meaning.
+
+
+            RULES:
+
+
+            1. Preserve the exact meaning of the source.
+
+            2. Do not add information.
+
+            3. Do not remove information.
+
+            4. Preserve subject, action, object, relationships, negation, tense, aspect,
+            modality, numbers, dates, and names.
+
+            5. Fix only genuine naturalness problems.
+
+            6. Preserve wording that is already natural.
+
+            7. Use natural Khmer grammar and word order.
+
+            8. Avoid unnecessary literal translation.
+
+            9. Do not introduce new meaning.
+
+            10. Prefer minimal changes over complete rewrites.
+
+            11. Output only the corrected Khmer translation.
+
+
+            Text domain: {{#1788000000002.output#}}
+
+            Apply terminology and register appropriate to this domain.'
+        - id: e84a0366-ac9c-494c-acbb-8927d1b5d979
+          role: user
+          text: 'SOURCE TEXT:
+
+            {{#1784105444619.source_text#}}
+
+
+            CURRENT TRANSLATION:
+
+            {{#1787282102049.output#}}
+
+
+            NATURALNESS AUDIT:
+
+            {{#1787223204247.text#}}
+
+
+            Correct the naturalness problems while preserving the exact meaning.
+
+
+            Return only the corrected Khmer translation.'
+        selected: false
+        title: Naturalness Correction
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787283517623'
+      position:
+        x: 3781.756623629927
+        y: 702.7975703416619
+      positionAbsolute:
+        x: 3781.756623629927
+        y: 702.7975703416619
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 0ee5ea54-8ce9-480c-8ed2-013d477d6c50
+          role: system
+          text: 'You are a professional {{#1784105444619.target_lang#}} translation
+            naturalness auditor.
+
+
+            Evaluate whether the corrected {{#1784105444619.target_lang#}} translation
+            is natural, clear, fluent, and appropriate for a native Khmer speaker.
+
+
+            The meaning has already been checked separately.
+
+
+            Do not rewrite the translation.
+
+
+            Check:
+
+
+            1. {{#1784105444619.target_lang#}} grammar
+
+            2. Word order
+
+            3. Natural word choice
+
+            4. Sentence flow
+
+            5. Native-speaker fluency
+
+            6. Awkward literal translation
+
+            7. Unnecessary repetition
+
+            8. Unnatural collocations
+
+            9. Register and tone
+
+            10. Readability
+
+
+            Severity levels:
+
+
+            PASS:
+
+            Natural, clear, and fluent Khmer.
+
+
+            MINOR:
+
+            Slightly awkward but acceptable.
+
+
+            MAJOR:
+
+            Clearly unnatural and should be revised.
+
+
+            CRITICAL:
+
+            Seriously confusing or difficult to understand.
+
+
+            Rules:
+
+
+            - Do not require word-for-word translation.
+
+            - Do not penalize valid alternative wording.
+
+            - Do not report accuracy problems unless the meaning is actually affected.
+
+            - Do not invent issues.
+
+            - Do not rewrite the translation.
+
+
+            Return only the required structured output.'
+        - id: a90f596e-d7f0-44f2-8f2f-cfd39d96be10
+          role: user
+          text: 'SOURCE TEXT:
+
+            {{#1784105444619.source_text#}}
+
+
+            CORRECTED KHMER TRANSLATION:
+
+            {{#1787283517623.text#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              awkward_count:
+                type: number
+              issues:
+                items:
+                  type: string
+                type: array
+              naturalness_pass:
+                type: boolean
+              severity:
+                enum:
+                - PASS
+                - MINOR
+                - MAJOR
+                - CRITICAL
+                type: string
+              summary:
+                type: string
+            required:
+            - naturalness_pass
+            - severity
+            - awkward_count
+            - summary
+            - issues
+            type: object
+        structured_output_enabled: true
+        title: Naturalness Re-Audit
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787283725353'
+      position:
+        x: 4063.9603876216124
+        y: 634.155919553247
+      positionAbsolute:
+        x: 4063.9603876216124
+        y: 634.155919553247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 5b941a1e-b9ab-4a51-812d-a88c90118041
+          role: system
+          text: "You are the final validation system for an {{#1784105444619.source_lang#}}-to-{{#1784105444619.target_lang#}}\
+            \ translation workflow.\n\nYour task is to independently verify whether\
+            \ the FINAL TRANSLATION is safe to return to the user.\n\nYou are a validator,\
+            \ NOT a translator.\nDo not rewrite the translation.\n\nCheck:\n\n1. Subject\
+            \ and actor\n2. Action\n3. Object\n4. Relationships\n5. Negation\n6. Tense\
+            \ and aspect\n7. Modality and certainty\n8. Numbers and quantities\n9.\
+            \ Dates and times\n10. Names and proper nouns\n11. Comparisons\n12. Cause\
+            \ and effect\n13. Added information\n14. Omitted information\n15. Important\
+            \ modifiers such as:\n   - not\n   - already\n   - still\n   - only\n\
+            \   - even\n   - both\n   - never\n   - always\n\nAlso verify:\n\n- The\
+            \ translation is in {{#1784105444619.target_lang#}}.\n- The translation\
+            \ is complete.\n- No unintended {{#1784105444619.source_lang#}} remains.\n\
+            - No JSON, labels, explanations, or audit comments are included.\n- No\
+            \ obvious workflow artifacts are present.\n- The translation is natural\
+            \ enough to deliver.\n\nDecision:\n\nIf no meaningful problem remains:\
+            \ set validation_pass to the JSON boolean true, and set severity to \"\
+            PASS\".\n\nIf any meaningful accuracy, completeness, language, or output-format\
+            \ problem remains: set validation_pass to the JSON boolean false, and\
+            \ set severity to \"MINOR\", \"MAJOR\", or \"CRITICAL\" depending on how\
+            \ serious the problem is.\n\nvalidation_pass and severity are two separate\
+            \ fields. validation_pass must always be the literal JSON boolean true\
+            \ or false — never the string \"PASS\" or \"FAIL\", and never any other\
+            \ value. severity is the only field that may contain the word \"PASS\"\
+            .\n\nDo not invent problems.\nDo not penalize valid alternative wording.\n\
+            Do not rewrite the translation.\n\nReturn only the required structured\
+            \ output.\n\nText domain: {{#1788000000002.output#}}\nApply terminology\
+            \ and register appropriate to this domain."
+        - id: 403c61b5-93b9-477f-b22b-4e945d46a90c
+          role: user
+          text: 'SOURCE TEXT:
+
+            {{#1784105444619.source_text#}}
+
+
+            FINAL TRANSLATION:
+
+            {{#1787537171032.output#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              critical_count:
+                type: number
+              issues:
+                items:
+                  type: string
+                type: array
+              major_count:
+                type: number
+              minor_count:
+                type: number
+              severity:
+                enum:
+                - PASS
+                - MINOR
+                - MAJOR
+                - CRITICAL
+                type: string
+              summary:
+                type: string
+              validation_pass:
+                type: boolean
+            required:
+            - validation_pass
+            - severity
+            - critical_count
+            - major_count
+            - summary
+            - issues
+            - minor_count
+            type: object
+        structured_output_enabled: true
+        title: 'Final Validation '
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787288244712'
+      position:
+        x: 4703.271252825029
+        y: 561.7879231884338
+      positionAbsolute:
+        x: 4703.271252825029
+        y: 561.7879231884338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: string
+        selected: false
+        title: 'Candidate Translation '
+        type: variable-aggregator
+        variables:
+        - - '1784105444619'
+          - provided_translation
+        - - '1784857878776'
+          - text
+      height: 134
+      id: '1787308190550'
+      position:
+        x: 1217.2887549383474
+        y: 361.6048983926297
+      positionAbsolute:
+        x: 1217.2887549383474
+        y: 361.6048983926297
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: string
+        selected: false
+        title: 'Final Translation '
+        type: variable-aggregator
+        variables:
+        - - '1787283517623'
+          - text
+        - - '1787282102049'
+          - output
+      height: 134
+      id: '1787537171032'
+      position:
+        x: 4369.903182881746
+        y: 561.7879231884338
+      positionAbsolute:
+        x: 4369.903182881746
+        y: 561.7879231884338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 02f1b798-431e-44cf-bcb6-f68d56622dba
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1788200000003'
+            - passed
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 'Final Decision '
+        type: if-else
+      height: 124
+      id: '1787537785088'
+      position:
+        x: 5005.271252825029
+        y: 561.7879231884338
+      positionAbsolute:
+        x: 5005.271252825029
+        y: 561.7879231884338
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(final_translation: str, current_translation: str):\n    final_translation\
+          \ = str(final_translation or \"\").strip()\n    current_translation = str(current_translation\
+          \ or \"\").strip()\n\n    # Prefer the final candidate if available, else\
+          \ fall back.\n    text = final_translation or current_translation\n    text\
+          \ = text.strip('\"').strip(\"'\").strip()\n\n    return {\n        \"output\"\
+          : text,\n        \"flagged\": \"true\"\n    }"
+        code_language: python3
+        outputs:
+          flagged:
+            children: null
+            type: string
+          output:
+            children: null
+            type: string
+        selected: false
+        title: Fallback Output (Validation Failed)
+        type: code
+        variables:
+        - value_selector:
+          - '1787537171032'
+          - output
+          value_type: string
+          variable: final_translation
+        - value_selector:
+          - '1787282102049'
+          - output
+          value_type: string
+          variable: current_translation
+      height: 52
+      id: '1787537851943'
+      position:
+        x: 5328.346608935435
+        y: 719.3085071175072
+      positionAbsolute:
+        x: 5328.346608935435
+        y: 719.3085071175072
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(final_translation: str):\n    text = str(final_translation\
+          \ or \"\").strip()\n    text = text.strip('\"').strip(\"'\").strip()\n\n\
+          \    return {\n        \"output\": text,\n        \"flagged\": \"false\"\
+          \n    }"
+        code_language: python3
+        outputs:
+          flagged:
+            children: null
+            type: string
+          output:
+            children: null
+            type: string
+        selected: false
+        title: Finalize Output (Passed)
+        type: code
+        variables:
+        - value_selector:
+          - '1787537171032'
+          - output
+          value_type: string
+          variable: final_translation
+      height: 52
+      id: '1787537968167'
+      position:
+        x: 5357.677716362145
+        y: 552.1207992313615
+      positionAbsolute:
+        x: 5357.677716362145
+        y: 552.1207992313615
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: string
+        selected: false
+        title: Output (merged)
+        type: variable-aggregator
+        variables:
+        - - '1787537968167'
+          - output
+        - - '1787537851943'
+          - output
+      height: 134
+      id: '1787999000001'
+      position:
+        x: 5850.041476267681
+        y: 524.2631812058856
+      positionAbsolute:
+        x: 5850.041476267681
+        y: 524.2631812058856
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: string
+        selected: false
+        title: Flagged (merged)
+        type: variable-aggregator
+        variables:
+        - - '1787537968167'
+          - flagged
+        - - '1787537851943'
+          - flagged
+      height: 134
+      id: '1787999000002'
+      position:
+        x: 5850.041476267681
+        y: 803.7342705875861
+      positionAbsolute:
+        x: 5850.041476267681
+        y: 803.7342705875861
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - WbbykOqgHbabMU6ARazVRSnv2P2Fq97rv4e3vi1Kxn2ZG6+4sy41ecb5Uc58aNVA
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/xinference/xinference
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector: []
+        retrieval_mode: multiple
+        selected: false
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      height: 90
+      id: '1787735212541'
+      position:
+        x: 564.8818656174597
+        y: 552.1207992313615
+      positionAbsolute:
+        x: 564.8818656174597
+        y: 552.1207992313615
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Automatically classifies the source text into a domain so downstream
+          translation, audit, and correction steps can apply the right register and
+          terminology, even when the user leaves the domain field blank.
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - role: system
+          text: 'You are a text-domain classifier for a translation quality pipeline.
+            Read the source text and classify it into exactly one of the following
+            domains:
+
+
+            - General
+
+            - Business
+
+            - Technical
+
+            - Academic
+
+            - Marketing
+
+            - Gaming
+
+            - News
+
+            - Legal
+
+            - Medical
+
+            - Social Media
+
+
+            Pick the single best-fitting domain based on vocabulary, register, and
+            subject matter. If nothing fits clearly, choose "General". Respond only
+            with the structured JSON output — no extra commentary.'
+        - role: user
+          text: 'Source text:
+
+            {{#1784105444619.source_text#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              detected_domain:
+                description: The single best-fitting domain for this text.
+                enum:
+                - General
+                - Business
+                - Technical
+                - Academic
+                - Marketing
+                - Gaming
+                - News
+                - Legal
+                - Medical
+                - Social Media
+                type: string
+            required:
+            - detected_domain
+            type: object
+        structured_output_enabled: true
+        title: Domain Detection
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: '1788000000001'
+      position:
+        x: 195.88
+        y: 470.96
+      positionAbsolute:
+        x: 195.88
+        y: 470.96
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: string
+        selected: false
+        title: Resolved Domain
+        type: variable-aggregator
+        variables:
+        - - '1784105444619'
+          - domain
+        - - '1788000000001'
+          - structured_output
+          - detected_domain
+      height: 134
+      id: '1788000000002'
+      position:
+        x: 480.0
+        y: 470.96
+      positionAbsolute:
+        x: 480.0
+        y: 470.96
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(raw_value):\n    # Handles whatever shape the model returns\
+          \ for a pass/fail field:\n    # real booleans, \"true\"/\"false\" strings,\
+          \ \"PASS\"/\"FAIL\" strings, etc.\n    val = str(raw_value).strip().strip('\"\
+          ').strip(\"'\").lower()\n    passed = val in (\"true\", \"pass\", \"1\"\
+          , \"yes\")\n    return {\n        \"passed\": \"true\" if passed else \"\
+          false\"\n    }"
+        code_language: python3
+        desc: Normalizes accuracy_pass into a clean "true"/"false" string, regardless
+          of whether the model returned a real boolean or a string like "PASS"/"true".
+        outputs:
+          passed:
+            children: null
+            type: string
+        selected: false
+        title: Normalize Accuracy Result
+        type: code
+        variables:
+        - value_selector:
+          - '1787195155519'
+          - structured_output
+          - accuracy_pass
+          variable: raw_value
+      height: 54
+      id: '1788200000001'
+      position: &id001
+        x: 2140
+        y: 260
+      positionAbsolute: *id001
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(raw_value):\n    # Handles whatever shape the model returns\
+          \ for a pass/fail field:\n    # real booleans, \"true\"/\"false\" strings,\
+          \ \"PASS\"/\"FAIL\" strings, etc.\n    val = str(raw_value).strip().strip('\"\
+          ').strip(\"'\").lower()\n    passed = val in (\"true\", \"pass\", \"1\"\
+          , \"yes\")\n    return {\n        \"passed\": \"true\" if passed else \"\
+          false\"\n    }"
+        code_language: python3
+        desc: Normalizes naturalness_pass into a clean "true"/"false" string, regardless
+          of whether the model returned a real boolean or a string like "PASS"/"true".
+        outputs:
+          passed:
+            children: null
+            type: string
+        selected: false
+        title: Normalize Naturalness Result
+        type: code
+        variables:
+        - value_selector:
+          - '1787223204247'
+          - structured_output
+          - naturalness_pass
+          variable: raw_value
+      height: 54
+      id: '1788200000002'
+      position: &id002
+        x: 3450
+        y: 260
+      positionAbsolute: *id002
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(raw_value):\n    # Handles whatever shape the model returns\
+          \ for a pass/fail field:\n    # real booleans, \"true\"/\"false\" strings,\
+          \ \"PASS\"/\"FAIL\" strings, etc.\n    val = str(raw_value).strip().strip('\"\
+          ').strip(\"'\").lower()\n    passed = val in (\"true\", \"pass\", \"1\"\
+          , \"yes\")\n    return {\n        \"passed\": \"true\" if passed else \"\
+          false\"\n    }"
+        code_language: python3
+        desc: Normalizes validation_pass into a clean "true"/"false" string, regardless
+          of whether the model returned a real boolean or a string like "PASS"/"true".
+        outputs:
+          passed:
+            children: null
+            type: string
+        selected: false
+        title: Normalize Final Validation Result
+        type: code
+        variables:
+        - value_selector:
+          - '1787288244712'
+          - structured_output
+          - validation_pass
+          variable: raw_value
+      height: 54
+      id: '1788200000003'
+      position: &id003
+        x: 4850
+        y: 260
+      positionAbsolute: *id003
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -2594.7612871670585
+      y: -101.47256040567572
+      zoom: 0.8705505632961256
+  rag_pipeline_variables: []
